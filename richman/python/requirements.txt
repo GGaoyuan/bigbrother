@@ -1,0 +1,2 @@
+# 与 Backend 使用同一个经过验证的通达信客户端版本。
+easy-tdx @ git+https://github.com/clong365/easy_tdx.git@4820b4a0496899ece0b8ca4d7f4d66a5159da7f8

@@ -1,6 +1,14 @@
 # BigBrother 项目持久规则
 
-## 数据获取优先级（2026-11-27）
+本文件集中维护项目的长期开发规则。项目资料从[文档索引](docs/README.md)查找，跨会话背景记录在 [BigBrother 共用记忆](docs/common/MEM.md)。
+
+## 项目资料组织
+
+- 文档放在 `docs/{backend,webfront,richman,common}/`，设计和实施计划分别放在对应目录的 `specs/` 和 `plans/`。跨项目资料归入 `common`。
+- 功能与交付状态分别维护在 [Backend PRD](docs/backend/PRD.md)、[Webfront PRD](docs/webfront/PRD.md) 和 [Richman PRD](docs/richman/PRD.md)。
+- 项目技能按相同分组放在 `.agents/skills/` 下。需要记录跨会话事实时，更新唯一的共用记忆 `docs/common/MEM.md`。
+
+## 数据获取优先级
 
 本规则适用于整个项目的数据获取需求，也适用于后续新会话。
 
@@ -36,4 +44,20 @@
 - 项目代码的行内注释、块注释和 docstring 统一使用中文。
 - 代码标识符、技术缩写、工具指令及许可证标识沿用原有格式。
 
-项目功能和实现状态见 `PRD.md`；补充项目记忆见 `docs/project-mem.md`。
+## 测试
+
+只有用户明确要求测试时，才运行自动化测试或启动应用验收。日常改动检查代码与配置即可。
+
+## Webfront 约定
+
+以下约定适用于 `webfront/`，包管理使用 npm。
+
+- TypeScript 对象类型、接口字段、对象字面量的属性以及数组元素分别逐行书写。
+- Vue 单文件组件保持多行 `script`、`template`、`style` 结构。CSS 选择器、花括号和每条声明分别占行。
+- 按上述格式整理直接修改的代码，保留无关实现的现有格式。
+- 侧栏配置只包含 `name` 和 `id`，其中 `id` 对应 Vue Router 的路由名。
+- 新增模拟行情时，在对应页面标明数据来源。
+
+## Richman 约定
+
+Richman 是当前重点开发的 Flutter 桌面端。完整页面放 `lib/page/`，界面组件放 `lib/component/`，Riverpod Provider 放 `lib/provider/`，工作区容器与路由放 `lib/workspace/`。页面目录只放页面代码。目录和路由约定见 [Richman 架构](docs/richman/architecture.md)，开发入口和 SDK 见 [Richman 技能](.agents/skills/richman/bigbrother-richman/SKILL.md)。

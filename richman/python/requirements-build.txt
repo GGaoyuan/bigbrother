@@ -1,0 +1,3 @@
+# 打包环境需要同时安装行情依赖。
+-r requirements.txt
+PyInstaller==6.22.3

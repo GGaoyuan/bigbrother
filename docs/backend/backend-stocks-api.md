@@ -1,19 +1,6 @@
-# 个股前复权 K 线与固定区间 Volume Profile API
+# 股票行情、成交量分布与 ETF API
 
-## 后端依赖与职责
-
-`main.py` 组装应用、中间件和路由。请求沿 API → Provider 处理。Provider 将第三方数据转换为同一分类中 `model.py` 定义的内部数据。
-
-| 目录 | 职责 |
-| --- | --- |
-| `backend/app/api/` | `stock.py`、`kline.py`、`volume_profile.py` 分别负责各自的路由、请求与响应、业务校验和计算 |
-| `backend/app/models/kline/` | K 线模型和取数实现 |
-| `backend/app/models/stock/` | 股票资料模型和取数实现 |
-| `backend/app/models/calendar/` | 交易日历模型和读取实现 |
-| `backend/app/models/volume_profile/model.py` | 成交量分布计算结果及数据质量 |
-| `backend/app/core/` | 公共异常、日志、时间与响应封装 |
-
-Provider 直接请求前复权价格、识别单位并返回标准 K 线。成交额单位为元，无法可靠取得时为 `None`。API 使用同源前复权价格做业务校验及成交量分布计算。测试验证 MAC 日线和各分钟周期的时间、单位、分页和价格口径。
+后端开发约定与数据源选型见 [AGENTS.md](../../AGENTS.md)。
 
 ## 当前数据源
 
@@ -23,7 +10,7 @@ Provider 直接请求前复权价格、识别单位并返回标准 K 线。成�
 | 前复权日线、60 分钟、5 分钟、1 分钟 OHLCV | easy_tdx MAC 的 `get_stock_kline(..., adjust=Adjust.QFQ)`，按周期分页 |
 | 交易日历 | `exchange-calendars==4.13.2` 自带的 XSHG 日历，覆盖 1990-12-03 至 2026-12-31，超出日历覆盖的选区会返回错误 |
 
-AKShare 只在用户明确授权的任务中可用。 [XSHG 日历源码](https://github.com/gerrymanoim/exchange_calendars/blob/4.13.2/exchange_calendars/exchange_calendar_xshg.py) · [上交所 2026 年休市公告](https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml)
+[XSHG 日历源码](https://github.com/gerrymanoim/exchange_calendars/blob/4.13.2/exchange_calendars/exchange_calendar_xshg.py) · [上交所 2026 年休市公告](https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml)
 
 MAC 行情的 `vol` 以股返回。1 分钟线的公布粒度为 100 股，服务在 `data_quality.volume_precision_shares` 与 `warnings` 中标明。1 分钟成交额记为缺省，其他周期保留主站可用的原始成交额。 [easy_tdx MAC 接口](https://github.com/clong365/easy_tdx/tree/4820b4a0496899ece0b8ca4d7f4d66a5159da7f8)
 
@@ -45,17 +32,6 @@ MAC 行情的 `vol` 以股返回。1 分钟线的公布粒度为 100 股，服�
 | 688981 中芯国际 | 3,120 | 426,676,800 | 100.05 |
 
 四只股票均通过 13 个交易日的分钟覆盖检查，缺失分钟为 0。茅台在浏览器按这一日期范围拖选并确认成功，另实测 2026-09-22 全天通过。更早日期的最长覆盖仍需按标的、主站及请求区间验证。
-
-### 2026-11-24 历史联调记录（移除新浪行情之前）
-
-| 股票 | 1 分钟有效 K 线 | 股数 | 每档步长（元） | POC | VAH | VAL |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 600519 贵州茅台 | 238 | 4,292,405 | 0.50 | 1460.25 | 1463.26 | 1441.50 |
-| 000001 平安银行 | 238 | 167,581,236 | 0.01 | 12.30 | 12.31 | 12.22 |
-| 300750 宁德时代 | 238 | 47,565,253 | 0.10 | 228.13 | 230.57 | 227.28 |
-| 688981 中芯国际 | 238 | 67,570,920 | 0.10 | 126.55 | 126.99 | 124.70 |
-
-全日 Profile 采用新浪原生分钟线。四只股票的 1 分钟总股数与各档位加总一致。600519 跨 11-14、11-15 周末的选区用到三个交易日、714 根分钟 K 线。该股票 11-23 的新浪分钟线虽然时间齐全，但合计股数与腾讯日线差 311 股，超过手数取整容差，全日选区按跨源对账失败处理。浏览器验证 600519 在三个图表周期上复用 `2026-11-24 09:50–11:20` 的区间时，POC、价值区和总股数均相同。
 
 ### 前复权与股数
 

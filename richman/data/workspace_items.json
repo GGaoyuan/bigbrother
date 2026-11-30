@@ -1,0 +1,86 @@
+[
+  {
+    "id": "marketQuotes",
+    "name": "行情"
+  },
+  {
+    "id": "marketSentiment",
+    "name": "市场情绪"
+  },
+  {
+    "id": "todayMarket",
+    "name": "今日大盘"
+  },
+  {
+    "id": "marketAnomaly",
+    "name": "大盘异动"
+  },
+  {
+    "id": "recapMarket",
+    "name": "市场面"
+  },
+  {
+    "id": "recapIndicators",
+    "name": "指标面"
+  },
+  {
+    "id": "recapMacro",
+    "name": "宏观经济"
+  },
+  {
+    "id": "recapDividendYield",
+    "name": "股息率测算"
+  },
+  {
+    "id": "recapHeatmap",
+    "name": "热力图（复盘）"
+  },
+  {
+    "id": "recapSector",
+    "name": "板块分析"
+  },
+  {
+    "id": "heatmapTheme",
+    "name": "题材热力图"
+  },
+  {
+    "id": "heatmapIndustry",
+    "name": "行业热力图"
+  },
+  {
+    "id": "heatmapChange",
+    "name": "涨跌热力图"
+  },
+  {
+    "id": "timeline",
+    "name": "时间轴"
+  },
+  {
+    "id": "themeLibrary",
+    "name": "题材库"
+  },
+  {
+    "id": "orderFlow",
+    "name": "订单流"
+  },
+  {
+    "id": "volumeProfile",
+    "name": "成交量分布图"
+  },
+  {
+    "id": "nationalTeamEtf",
+    "name": "国家队ETF"
+  },
+  {
+    "id": "intradayFlow",
+    "name": "分时资金流"
+  },
+  {
+    "id": "topList",
+    "name": "龙虎榜统计"
+  },
+  {
+    "id": "hotRank",
+    "name": "热榜"
+  }
+]

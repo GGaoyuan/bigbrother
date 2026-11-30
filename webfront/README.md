@@ -14,7 +14,7 @@ Vue 3 前端项目（Vite + TypeScript + Vue Router）。
 
 时间以北京时间显示。API 使用 Unix 秒和左闭右开区间，落在分钟内部的边界对齐到整分钟。详见 [股票行情 API](../docs/backend/backend-stocks-api.md)。
 
-「国家队ETF份额」位于 `/national-team-etf`。收盘走势使用通达信数据。现有通达信接口未核验到历史每日份额，页面会说明数据缺口。详见 [指数 ETF API](../docs/backend/backend-stocks-api.md#指数-etf-走势和历史份额)。
+「国家队ETF份额」位于 `/national-team-etf`。收盘走势使用通达信数据，历史每日份额通过 AKShare 从沪深交易所获取。页面会标出缺失的数据。详见 [指数 ETF API](../docs/backend/backend-stocks-api.md#指数-etf-走势和历史份额)。
 
 ## Recommended IDE Setup
 
