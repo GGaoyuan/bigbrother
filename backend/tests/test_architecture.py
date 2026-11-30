@@ -31,14 +31,14 @@ class ArchitectureTests(TestCase):
     def test_models_group_fields_and_provider_by_data_type(self):
         models = APP / "models"
         self.assertEqual({path.name for path in models.glob("*.py")}, {"__init__.py"})
-        for category in ("kline", "stock", "calendar", "volume_profile"):
+        for category in ("kline", "stock", "calendar", "etf_index", "etf_shares", "volume_profile"):
             expected = {"__init__.py", "model.py"}
             if category != "volume_profile":
                 expected.add("provider.py")
             with self.subTest(category=category):
                 self.assertEqual({path.name for path in (models / category).glob("*.py")}, expected)
 
-    def test_backwards_dependencies_and_akshare_imports_are_rejected(self):
+    def test_backwards_dependencies_and_unauthorized_data_sources_are_rejected(self):
         allowed = {
             "api": {"api", "core", "models", "provider"},
             "provider": {"core", "models"},
@@ -75,7 +75,9 @@ class ArchitectureTests(TestCase):
                     continue
                 for module in imports:
                     root_module = module.split(".")[0]
-                    self.assertNotEqual(root_module, "akshare", str(path))
+                    self.assertNotEqual(root_module, "tushare", str(path))
+                    if root_module == "akshare":
+                        self.assertEqual(parts, ("models", "etf_shares", "provider.py"), str(path))
                     if layer != "provider":
                         self.assertNotIn(
                             root_module,

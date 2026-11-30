@@ -110,6 +110,11 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/workspace/pages/flows/VolumeProfileView.vue'),
   },
   {
+    path: '/national-team-etf',
+    name: 'nationalTeamEtf',
+    component: () => import('../views/workspace/pages/market/NationalTeamEtfView.vue'),
+  },
+  {
     path: '/intraday_flow',
     name: 'intradayFlow',
     component: () => import('../views/workspace/pages/flows/IntradayFlowView.vue'),

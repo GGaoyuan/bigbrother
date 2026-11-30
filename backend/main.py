@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import router as stocks_router
 from app.api.errors import exception_handlers
+from app.api.etf_index import router as etf_router
 from app.core.request_logging import RequestLoggingMiddleware
 
 
@@ -21,6 +22,7 @@ app.add_middleware(
 )
 
 app.include_router(stocks_router, prefix="/api/v1")
+app.include_router(etf_router, prefix="/api/v1")
 
 
 if __name__ == "__main__":

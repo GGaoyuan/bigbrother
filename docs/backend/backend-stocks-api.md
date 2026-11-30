@@ -75,7 +75,7 @@ MAC 行情的 `vol` 以股返回。1 分钟线的公布粒度为 100 股，服�
 
 ## API
 
-Backend 对外提供下面三个业务接口。使用 `{code,message,data}` 响应封装。
+个股行情提供以下三个接口，使用 `{code,message,data}` 响应封装。
 
 | 方法与路径 | 参数和结果 |
 | --- | --- |
@@ -99,3 +99,10 @@ curl -fsS 'http://127.0.0.1:8000/api/v1/stocks/600519/klines' \
 curl -fsS 'http://127.0.0.1:8000/api/v1/stocks/600519/volume-profile' \
   -H 'Content-Type: application/json' -d '{"start":1795449600,"end":1795536000}'
 ```
+
+## 指数 ETF 走势和历史份额
+
+`GET /api/v1/etf-index` 可传 `kind=close|shares`、`start` 和 `end`。日期使用 `YYYY-MM-DD`，包含首尾两天，默认查询北京时间今天往前三年。响应包括 `series`，每条序列返回单位、来源和 `{date,value}` 数据点。
+
+- `close` 使用通达信日线收盘字段。沪深300、科创50和中证500为指数，创业板和红利低波取 159915、512890 的 ETF 收盘价。
+- `shares` 通过 AKShare 读取沪深交易所披露的场内份额，按配置中跟踪同一指数的普通 ETF 逐日求和，单位为亿份。使用已确认交易日的份额，当日数据在下一日纳入。整张日表缺失或组内份额无效时，返回 `value: null` 并在 `notice` 中提示。页面优先请求最近三周，最多同时查询两个份额区间，返回后按系列和交易日拼接。

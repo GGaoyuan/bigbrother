@@ -80,7 +80,7 @@
 ### Task 4: PRD update and final review
 
 **Files:**
-- Modify: `prd/v1.md`
+- Modify: `PRD.md`
 
 - [x] Document startup config, ID/type-based sidebar entries, main content container, queue reuse, and route caching.
 - [x] Review final diff against the spec; ensure no stale behavior or user-facing sidebar text remains hard-coded in the sidebar components.

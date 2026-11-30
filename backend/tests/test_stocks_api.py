@@ -47,7 +47,7 @@ class StocksApiTests(TestCase):
             "/klines", "POST", json={"start": START, "end": END, "cursor": START},
         ).status_code, 422)
 
-    def test_only_volume_profile_page_endpoints_are_registered(self):
+    def test_market_endpoints_are_registered(self):
         operations = [
             (method, route.path)
             for route in app.routes
@@ -58,6 +58,7 @@ class StocksApiTests(TestCase):
             ("GET", "/api/v1/stocks/{symbol}"),
             ("POST", "/api/v1/stocks/{symbol}/klines"),
             ("POST", "/api/v1/stocks/{symbol}/volume-profile"),
+            ("GET", "/api/v1/etf-index"),
         ])
 
     def test_profile_is_independent_of_the_chart_period(self):

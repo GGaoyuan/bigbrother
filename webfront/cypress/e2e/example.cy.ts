@@ -11,8 +11,9 @@ describe('独立运行的 Webfront', () => {
     cy.get('aside a[aria-label="首页"] img').should('be.visible')
 
     cy.get('nav[aria-label="页面导航"]').within(() => {
-      cy.get('a').should('have.length', 20)
+      cy.get('a').should('have.length', 21)
       cy.get('a').first().should('contain.text', '行情').and('have.attr', 'aria-current', 'page')
+      cy.contains('a', /^国家队ETF份额$/).should('have.attr', 'href', '/national-team-etf')
       cy.contains('a', /^订单流$/).click()
     })
     cy.location('pathname').should('eq', '/order_flow')

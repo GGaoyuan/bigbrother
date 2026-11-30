@@ -15,4 +15,4 @@ Webfront 延续 Vue、TypeScript、Vue Router 和现有 Axios 请求层。Deskto
 2. **选择器**。新增 `HistoricalRangeSelector.vue`、`historicalRange.ts` 与边界测试，支持触屏、鼠标和键盘调整两个手柄及整体选区。
 3. **统计与绘制**。改写 `volumeProfile.ts` 和单元测试，新增 `VolumeProfilePrimitive.ts`。逐笔按价位聚合数量和方向，计算 POC、覆盖至少 70% 的连续价值区及局部成交量节点。价格缩放后继续调用主图价格转换。
 4. **确认流程**。新增 `profileMarketData.ts`、`profileMarketMock.ts`、`useHistoricalProfile.ts`。改写 `VolumeProfileView.vue`，接入确认、取消和加载失败处理。后端在 `profile_market.py` 与模拟数据模块中提供同契约接口。
-5. **验收**。运行 Webfront 单元测试、生产构建、Cypress 和 Backend 单元测试。使用浏览器实际拖动选区和主图、缩放价格轴及切换周期，核对统计结果与视窗独立。同步 `prd/v1.md` 和 Webfront 启动说明。
+5. **验收**。运行 Webfront 单元测试、生产构建、Cypress 和 Backend 单元测试。使用浏览器实际拖动选区和主图、缩放价格轴及切换周期，核对统计结果与视窗独立。同步 `PRD.md` 和 Webfront 启动说明。

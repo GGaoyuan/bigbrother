@@ -68,6 +68,10 @@ export const sidebarPages = [
     id: 'volumeProfile',
   },
   {
+    name: '国家队ETF份额',
+    id: 'nationalTeamEtf',
+  },
+  {
     name: '分时资金流',
     id: 'intradayFlow',
   },
