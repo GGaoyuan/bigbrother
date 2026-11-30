@@ -1,9 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../page/empty/empty_page.dart';
 import '../page/national_team_etf/national_team_etf_page.dart';
-import '../page/new_tab/new_tab_page.dart';
-import '../component/workspace_page_content.dart';
-import '../provider/workspace_page_provider.dart';
+import 'workspace_container_provider.dart';
 
 class WorkspaceRouter extends StatelessWidget {
   const WorkspaceRouter({super.key, required this.destination});
@@ -13,14 +12,10 @@ class WorkspaceRouter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final child = switch (destination) {
-      null => const NewTabPage(),
       WorkspacePage(id: 'nationalTeamEtf', :final name) => NationalTeamEtfPage(
         title: name,
       ),
-      WorkspacePage(:final name) => WorkspacePageContent(
-        title: name,
-        child: const Text('此功能待接入'),
-      ),
+      _ => EmptyPage(title: destination?.name),
     };
     // 标签状态决定内容区唯一的路由，路由本身不维护返回栈。
     return Navigator(

@@ -2,11 +2,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../provider/workspace_page_provider.dart';
-import '../provider/workspace_tabs_provider.dart';
+import 'workspace_container_provider.dart';
+import 'workspace_tab_area_provider.dart';
 
-class WorkspaceTopBar extends ConsumerStatefulWidget {
-  const WorkspaceTopBar({
+class WorkspaceTabBar extends ConsumerStatefulWidget {
+  const WorkspaceTabBar({
     super.key,
     required this.tabs,
     required this.onAdd,
@@ -14,23 +14,23 @@ class WorkspaceTopBar extends ConsumerStatefulWidget {
     required this.onClose,
   });
 
-  final WorkspaceTabsState tabs;
+  final WorkspaceTabAreaState tabs;
   final VoidCallback onAdd;
   final ValueChanged<int> onSelect;
   final ValueChanged<int> onClose;
 
   @override
-  ConsumerState<WorkspaceTopBar> createState() => _WorkspaceTopBarState();
+  ConsumerState<WorkspaceTabBar> createState() => _WorkspaceTabBarState();
 }
 
-class _WorkspaceTopBarState extends ConsumerState<WorkspaceTopBar> {
+class _WorkspaceTabBarState extends ConsumerState<WorkspaceTabBar> {
   static const _tabWidth = 164.0;
   static const _tabGap = 4.0;
 
   final _scroll = ScrollController();
 
   @override
-  void didUpdateWidget(covariant WorkspaceTopBar oldWidget) {
+  void didUpdateWidget(covariant WorkspaceTabBar oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.tabs.activeTab.id != widget.tabs.activeTab.id) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _revealActiveTab());
@@ -98,7 +98,7 @@ class _WorkspaceTopBarState extends ConsumerState<WorkspaceTopBar> {
   Widget _tab(WorkspaceTab tab, int index) {
     final colors = Theme.of(context).colorScheme;
     final selected = index == widget.tabs.activeIndex;
-    final page = ref.watch(workspacePageProvider(tab));
+    final page = ref.watch(workspaceContainerProvider(tab));
     final title = page?.name ?? '新标签页';
     const shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.all(Radius.circular(8)),

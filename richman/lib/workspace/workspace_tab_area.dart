@@ -2,12 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'workspace_container.dart';
-import '../provider/workspace_page_provider.dart';
-import '../provider/workspace_tabs_provider.dart';
-import '../component/workspace_top_bar.dart';
+import 'workspace_container_provider.dart';
+import 'workspace_tab_area_provider.dart';
+import 'workspace_tab_bar.dart';
 
-class WorkspaceTabs extends ConsumerWidget {
-  const WorkspaceTabs({super.key});
+class WorkspaceTabArea extends ConsumerWidget {
+  const WorkspaceTabArea({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -27,13 +27,13 @@ class WorkspaceTabs extends ConsumerWidget {
     WidgetRef ref,
     List<WorkspacePage> items,
   ) {
-    final state = ref.watch(workspaceTabsProvider);
-    final controller = ref.read(workspaceTabsProvider.notifier);
+    final state = ref.watch(workspaceTabAreaProvider);
+    final controller = ref.read(workspaceTabAreaProvider.notifier);
     return Material(
       color: Theme.of(context).colorScheme.surface,
       child: Column(
         children: [
-          WorkspaceTopBar(
+          WorkspaceTabBar(
             tabs: state,
             onAdd: controller.addTab,
             onSelect: controller.selectTab,

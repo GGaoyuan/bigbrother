@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../component/sidebar/sidebar_enter_button.dart';
 import '../component/sidebar/sidebar.dart';
 import 'workspace_router.dart';
-import '../provider/workspace_page_provider.dart';
+import 'workspace_container_provider.dart';
 
 class WorkspaceContainer extends ConsumerWidget {
   const WorkspaceContainer({super.key, required this.tab, required this.items});
@@ -14,8 +14,8 @@ class WorkspaceContainer extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final route = ref.watch(workspacePageProvider(tab));
-    final controller = ref.read(workspacePageProvider(tab).notifier);
+    final route = ref.watch(workspaceContainerProvider(tab));
+    final controller = ref.read(workspaceContainerProvider(tab).notifier);
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
       drawerEnableOpenDragGesture: false,

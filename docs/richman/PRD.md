@@ -9,7 +9,7 @@ Richman 是 BigBrother 的 Flutter 桌面端，构建目标为 Windows 和 macOS
 - [x] 已建立原生 Flutter 桌面工作区。应用启动时窗口最大化，保留系统窗口按钮。
 - [x] 顶部标签是工作区入口，通过 `+` 新建标签，也可切换和关闭。每个标签有独立的工作区、侧栏和路由，切换后保留各自的页面状态。
 - [x] 点击左下角猫猫按钮打开侧栏。应用从 `richman/data/workspace_items.json` 读取 21 个功能条目，按配置顺序展示，首项为启动页。选择后切换当前标签的页面。
-- [x] 新标签页和国家队ETF 独立放在 `page/`，顶部栏、侧栏和猫猫入口归入 `component/`。工作区按配置 ID 路由到当前标签的页面。
+- [x] 国家队ETF 使用独立页面，新标签和待接入功能共用 `EmptyPage`。标签区域与标签栏归入 `workspace/`，侧栏和猫猫入口归入 `component/`。工作区按配置 ID 路由到当前标签的页面。
 - [ ] 国家队ETF 行情数据和图表接入。
 - [ ] 逐项接入原生 Flutter 功能页面和图表。
 
@@ -32,4 +32,5 @@ Richman 是 BigBrother 的 Flutter 桌面端，构建目标为 Windows 和 macOS
 - 将顶部标签作为根组件，每个标签拥有独立的 Workspace 和 Router。
 - 将顶部标签入口、工作区容器和 Router 集中在 `lib/workspace/`。
 - 将完整页面与界面组件分别归入 `page/` 和 `component/`。
-- 将 Riverpod Provider 归入 `provider/`，统一侧栏与猫猫按钮的命名。
+- 界面和 Riverpod Provider 改为同目录分文件，统一侧栏与猫猫按钮的命名。
+- 新标签和待接入功能统一使用 `page/empty/empty_page.dart`。
