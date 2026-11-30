@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../workspace/workspace_body_provider.dart';
+import '../../workspace/workspace_page_model.dart';
 
 class Sidebar extends StatelessWidget {
   const Sidebar({
@@ -10,9 +10,9 @@ class Sidebar extends StatelessWidget {
     required this.onSelected,
   });
 
-  final List<WorkspacePage> items;
-  final WorkspacePage? page;
-  final ValueChanged<WorkspacePage> onSelected;
+  final List<WorkspacePageModel> items;
+  final WorkspacePageModel? page;
+  final ValueChanged<WorkspacePageModel> onSelected;
 
   @override
   Widget build(BuildContext context) {

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'workspace_body.dart';
 import 'workspace_body_provider.dart';
+import 'workspace_page_model.dart';
 import 'workspace_area_provider.dart';
 import 'workspace_tab_bar.dart';
 
@@ -25,7 +26,7 @@ class WorkspaceArea extends ConsumerWidget {
   Widget _buildTabs(
     BuildContext context,
     WidgetRef ref,
-    List<WorkspacePage> items,
+    List<WorkspacePageModel> items,
   ) {
     final state = ref.watch(workspaceAreaProvider);
     final controller = ref.read(workspaceAreaProvider.notifier);

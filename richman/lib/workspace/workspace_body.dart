@@ -6,12 +6,13 @@ import '../component/sidebar/sidebar_enter_button.dart';
 import '../page/empty/empty_page.dart';
 import '../page/national_team_etf/national_team_etf_page.dart';
 import 'workspace_body_provider.dart';
+import 'workspace_page_model.dart';
 
 class WorkspaceBody extends ConsumerWidget {
   const WorkspaceBody({super.key, required this.tab, required this.items});
 
   final WorkspaceTab tab;
-  final List<WorkspacePage> items;
+  final List<WorkspacePageModel> items;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -28,7 +29,7 @@ class WorkspaceBody extends ConsumerWidget {
       floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
       floatingActionButton: const SidebarEnterButton(),
       body: switch (page) {
-        WorkspacePage(id: 'nationalTeamEtf', :final name) =>
+        WorkspacePageModel(id: 'nationalTeamEtf', :final name) =>
           NationalTeamEtfPage(title: name),
         _ => EmptyPage(title: page?.name),
       },

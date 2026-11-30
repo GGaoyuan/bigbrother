@@ -36,3 +36,4 @@ Richman 是 BigBrother 的 Flutter 桌面端，构建目标为 Windows 和 macOS
 - 新标签和待接入功能统一使用 `page/empty/empty_page.dart`。
 - 将工作区根组件及其 Provider 统一命名为 `workspace_area`。
 - 将单标签工作区改名为 `workspace_body`，在该组件中选择页面并移除独立 Router。
+- 将侧栏和工作区共用的 `WorkspacePageModel` 模型提取到独立文件。

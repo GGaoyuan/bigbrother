@@ -3,14 +3,11 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class WorkspacePage {
-  const WorkspacePage({required this.id, required this.name});
+import 'workspace_page_model.dart';
 
-  final String id;
-  final String name;
-}
-
-final workspaceItemsProvider = FutureProvider<List<WorkspacePage>>((ref) async {
+final workspaceItemsProvider = FutureProvider<List<WorkspacePageModel>>((
+  ref,
+) async {
   final contents = await rootBundle.loadString('data/workspace_items.json');
   final items = jsonDecode(contents);
   if (items is! List || items.isEmpty) {
@@ -18,11 +15,11 @@ final workspaceItemsProvider = FutureProvider<List<WorkspacePage>>((ref) async {
   }
 
   final ids = <String>{};
-  final pages = <WorkspacePage>[];
+  final pages = <WorkspacePageModel>[];
   for (final item in items) {
     if (item case {'id': final String id, 'name': final String name}
         when id.trim().isNotEmpty && name.trim().isNotEmpty && ids.add(id)) {
-      pages.add(WorkspacePage(id: id, name: name));
+      pages.add(WorkspacePageModel(id: id, name: name));
     } else {
       throw const FormatException('工作区条目的 ID 必须唯一，且 ID 和名称均不能为空');
     }
@@ -34,21 +31,21 @@ class WorkspaceTab {
   const WorkspaceTab(this.id, [this.initialPage]);
 
   final int id;
-  final WorkspacePage? initialPage;
+  final WorkspacePageModel? initialPage;
 }
 
 final workspaceBodyProvider = NotifierProvider.autoDispose
-    .family<WorkspaceBodyController, WorkspacePage?, WorkspaceTab>(
+    .family<WorkspaceBodyController, WorkspacePageModel?, WorkspaceTab>(
       WorkspaceBodyController.new,
     );
 
-class WorkspaceBodyController extends Notifier<WorkspacePage?> {
+class WorkspaceBodyController extends Notifier<WorkspacePageModel?> {
   WorkspaceBodyController(this.tab);
 
   final WorkspaceTab tab;
 
   @override
-  WorkspacePage? build() => tab.initialPage;
+  WorkspacePageModel? build() => tab.initialPage;
 
-  void openPage(WorkspacePage page) => state = page;
+  void openPage(WorkspacePageModel page) => state = page;
 }

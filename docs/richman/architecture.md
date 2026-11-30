@@ -15,6 +15,7 @@ richman/
 │   ├── workspace/
 │   │   ├── workspace_body.dart # 单个标签的侧栏和内容区
 │   │   ├── workspace_body_provider.dart # 配置读取和单标签页面状态
+│   │   ├── workspace_page_model.dart # 侧栏和工作区共用的页面模型
 │   │   ├── workspace_area.dart # 组装标签栏和各标签工作区
 │   │   ├── workspace_area_provider.dart # 标签列表和当前标签
 │   │   └── workspace_tab_bar.dart # 顶部标签栏
