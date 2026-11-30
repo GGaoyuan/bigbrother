@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:richman/main.dart';
-import 'package:richman/workspace/workspace_container_provider.dart';
+import 'package:richman/workspace/workspace_body_provider.dart';
 
 void main() {
   const pageHeading = ValueKey('page-heading');

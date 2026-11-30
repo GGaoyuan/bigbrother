@@ -2,8 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'workspace_container_provider.dart';
-import 'workspace_tab_area_provider.dart';
+import 'workspace_body_provider.dart';
+import 'workspace_area_provider.dart';
 
 class WorkspaceTabBar extends ConsumerStatefulWidget {
   const WorkspaceTabBar({
@@ -14,7 +14,7 @@ class WorkspaceTabBar extends ConsumerStatefulWidget {
     required this.onClose,
   });
 
-  final WorkspaceTabAreaState tabs;
+  final WorkspaceAreaState tabs;
   final VoidCallback onAdd;
   final ValueChanged<int> onSelect;
   final ValueChanged<int> onClose;
@@ -98,7 +98,7 @@ class _WorkspaceTabBarState extends ConsumerState<WorkspaceTabBar> {
   Widget _tab(WorkspaceTab tab, int index) {
     final colors = Theme.of(context).colorScheme;
     final selected = index == widget.tabs.activeIndex;
-    final page = ref.watch(workspaceContainerProvider(tab));
+    final page = ref.watch(workspaceBodyProvider(tab));
     final title = page?.name ?? '新标签页';
     const shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.all(Radius.circular(8)),

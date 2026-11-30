@@ -60,4 +60,4 @@
 
 ## Richman 约定
 
-Richman 是当前重点开发的 Flutter 桌面端。完整页面放 `lib/page/`，可复用界面组件放 `lib/component/`，标签区域、工作区容器与路由放 `lib/workspace/`。界面与 Riverpod Provider 分文件、放在同一目录，例如 `example.dart` 和 `example_provider.dart`。目录和路由约定见 [Richman 架构](docs/richman/architecture.md)，开发入口和 SDK 见 [Richman 技能](.agents/skills/richman/bigbrother-richman/SKILL.md)。
+Richman 是当前重点开发的 Flutter 桌面端。完整页面放 `lib/page/`，可复用界面组件放 `lib/component/`，标签区域和工作区主体放 `lib/workspace/`。界面与 Riverpod Provider 分文件、放在同一目录，例如 `example.dart` 和 `example_provider.dart`。目录和页面切换约定见 [Richman 架构](docs/richman/architecture.md)，开发入口和 SDK 见 [Richman 技能](.agents/skills/richman/bigbrother-richman/SKILL.md)。

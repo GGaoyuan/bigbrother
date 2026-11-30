@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../workspace/workspace_container_provider.dart';
+import '../../workspace/workspace_body_provider.dart';
 
 class Sidebar extends StatelessWidget {
   const Sidebar({

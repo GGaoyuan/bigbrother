@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'workspace/workspace_tab_area.dart';
+import 'workspace/workspace_area.dart';
 
 void main() {
   runApp(const ProviderScope(child: MyApp()));
@@ -25,7 +25,7 @@ class MyApp extends StatelessWidget {
               onSurfaceVariant: const Color(0xFF4B656A),
             ),
       ),
-      home: const WorkspaceTabArea(),
+      home: const WorkspaceArea(),
     );
   }
 }

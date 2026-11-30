@@ -37,13 +37,13 @@ class WorkspaceTab {
   final WorkspacePage? initialPage;
 }
 
-final workspaceContainerProvider = NotifierProvider.autoDispose
-    .family<WorkspaceContainerController, WorkspacePage?, WorkspaceTab>(
-      WorkspaceContainerController.new,
+final workspaceBodyProvider = NotifierProvider.autoDispose
+    .family<WorkspaceBodyController, WorkspacePage?, WorkspaceTab>(
+      WorkspaceBodyController.new,
     );
 
-class WorkspaceContainerController extends Notifier<WorkspacePage?> {
-  WorkspaceContainerController(this.tab);
+class WorkspaceBodyController extends Notifier<WorkspacePage?> {
+  WorkspaceBodyController(this.tab);
 
   final WorkspaceTab tab;
 

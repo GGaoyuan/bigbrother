@@ -13,11 +13,10 @@ richman/
 ├── lib/
 │   ├── main.dart               # 应用入口与 Riverpod 根作用域
 │   ├── workspace/
-│   │   ├── workspace_container.dart # 单个标签的侧栏和内容区
-│   │   ├── workspace_container_provider.dart # 配置读取和单标签页面状态
-│   │   ├── workspace_router.dart # 单个标签的路由
-│   │   ├── workspace_tab_area.dart # 顶部标签与工作区入口
-│   │   ├── workspace_tab_area_provider.dart # 标签列表和当前标签
+│   │   ├── workspace_body.dart # 单个标签的侧栏和内容区
+│   │   ├── workspace_body_provider.dart # 配置读取和单标签页面状态
+│   │   ├── workspace_area.dart # 组装标签栏和各标签工作区
+│   │   ├── workspace_area_provider.dart # 标签列表和当前标签
 │   │   └── workspace_tab_bar.dart # 顶部标签栏
 │   ├── component/
 │   │   └── sidebar/
@@ -44,23 +43,22 @@ richman/
 ## 运行时层级
 
 ```text
-WorkspaceTabArea
+WorkspaceArea
 ├── WorkspaceTabBar
-├── 标签 A → WorkspaceContainer → WorkspaceRouter → 当前页面
-└── 标签 B → WorkspaceContainer → WorkspaceRouter → 当前页面
+├── 标签 A → WorkspaceBody → 当前页面
+└── 标签 B → WorkspaceBody → 当前页面
 ```
 
-`WorkspaceTabArea` 管理标签列表和当前选中项。每个标签的 `WorkspaceContainer` 自己持有侧栏、页面状态和 `Navigator`。切换标签时保留各自的工作区实例，关闭标签时释放对应实例。关闭最后一个标签时保留一个空白页。
+`WorkspaceArea` 管理标签列表和当前选中项。每个标签的 `WorkspaceBody` 持有自己的侧栏和当前页面状态。切换标签时保留各自的工作区实例，关闭标签时释放对应实例。关闭最后一个标签时保留一个空白页。
 
-## 页面、组件与路由规则
+## 页面、组件与切换规则
 
-- `lib/workspace/` 存放标签区域、标签栏、单标签工作区容器和路由。
-- `lib/page/` 存放可作为路由目的地的完整页面。国家队ETF 使用 `national_team_etf/` 中的独立页面。新标签和待接入功能统一进入 `empty/empty_page.dart`，各自保留原路由名与标题。
-- 界面与 Riverpod Provider 放在同一目录的两个文件中，Provider 文件使用同名加 `_provider.dart`，例如 `workspace_tab_area.dart` 和 `workspace_tab_area_provider.dart`。标签栏读取标签区域和工作区容器已有的 Provider。
+- `lib/workspace/` 存放标签区域、标签栏和单标签工作区主体。
+- `lib/page/` 存放完整页面。国家队ETF 使用 `national_team_etf/` 中的独立页面。新标签和待接入功能共用 `empty/empty_page.dart`。
+- 界面与 Riverpod Provider 放在同一目录的两个文件中，Provider 文件使用同名加 `_provider.dart`，例如 `workspace_area.dart` 和 `workspace_area_provider.dart`。标签栏读取标签区域和工作区主体已有的 Provider。
 - `lib/component/` 存放可复用的界面组件。侧栏和猫猫按钮一起放在 `component/sidebar/`。
-- 顶部栏读取各标签的当前页标题。侧栏选择只更新所属工作区的路由状态。页面和组件通过参数接收数据，通过回调提交操作。
-- 侧栏 JSON 的 `id` 是稳定的路由名，`name` 用于显示。各 Workspace 用同一份路由定义创建独立的 `Navigator`，页面即时切换。新标签使用 `newTab`，国家队ETF 使用 `nationalTeamEtf`。
-- 新增业务页时，在 `page/` 添加页面，并在 `workspace_router.dart` 登记对应 ID。需要侧栏入口时，将同一个 ID 和显示名称添加到 `data/workspace_items.json`。
+- 顶部栏读取各标签的当前页标题。侧栏选择只更新所属工作区的页面状态。`WorkspaceBody` 按配置的 `id` 选择页面，`name` 用于显示。
+- 新增业务页时，在 `page/` 添加页面，在 `workspace_body.dart` 对应配置 ID。需要侧栏入口时，将同一个 ID 和显示名称添加到 `data/workspace_items.json`。
 
 ## 后续接入业务
 
